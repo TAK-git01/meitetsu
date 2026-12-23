@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#C8102E" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="一宮バス50" />
+  <title>一宮駅東口 ⇄ 元小山・羽根・水法｜名鉄バス50</title>
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --brand: #C8102E;
+      --brand-dark: #9B0D24;
+      --brand-soft: #FDECEE;
+      --accent: #0B5ED7;
+      --accent-soft: #E7F1FF;
+      --bg: #F4F6F9;
+      --card: #FFFFFF;
+      --text: #1A1F2C;
+      --muted: #5F6B7A;
+      --border: #E3E8EF;
+      --urgent: #D92D20;
+      --radius: 18px;
+      --shadow: 0 4px 16px rgba(20, 30, 50, 0.06);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 36px;
+    }
+    .app {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    header {
+      background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
+      color: #fff;
+      padding: 16px 16px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 3px 12px rgba(155, 13, 36, 0.22);
+    }
+    .hdr-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .hdr-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .route-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.4);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 7px;
+    }
+    .clock-pill {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .hdr-sub {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      flex-wrap: wrap;
+    }
+    .dia-pill {
+      background: #FFF1F2;
+      color: #9F1239;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+    }
+    .sim-pill {
+      background: #FEF3C7;
+      color: #92400E;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 11px;
+    }
+    .main {
+      padding: 12px 14px 0;
+    }
+    .panel {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 13px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+    .panel-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .dir-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #EEF2F6;
+      padding: 4px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+    }
+    .dir-btn {
+      border: 0;
+      background: transparent;
+      border-radius: 11px;
+      padding: 9px 6px;
+      cursor: pointer;
+      color: var(--muted);
+      transition: 0.15s ease;
+    }
+    .dir-btn strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .dir-btn span {
+      display: block;
+      font-size: 11px;
+      margin-top: 2px;
+    }
+    .dir-btn.active {
+      background: #fff;
+      color: var(--text);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .stop-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .stop-btn {
+      border: 2px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 13px;
+      padding: 10px 6px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.15s ease;
+      text-align: center;
+    }
+    .stop-btn small {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .stop-btn.active {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+    }
+    .stop-btn.active small {
+      color: var(--brand);
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      background: #E8EDF3;
+      padding: 4px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+    }
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 4px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #fff;
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+    .bus-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 15px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+      border: 2px solid transparent;
+    }
+    .bus-card.first {
+      border-color: var(--brand);
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+    .rank-badge {
+      background: var(--brand);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+    .bus-card.second .rank-badge {
+      background: #334155;
+    }
+    .line-tag {
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+    .countdown-box {
+      min-width: 92px;
+      background: var(--brand-soft);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .countdown-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .countdown-val {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--brand-dark);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    .countdown-val.urgent {
+      color: var(--urgent);
+    }
+    .countdown-val small {
+      font-size: 14px;
+      margin-left: 2px;
+    }
+    .times {
+      flex: 1;
+      min-width: 0;
+    }
+    .dep-time {
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    .dep-time small {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-left: 3px;
+    }
+    .arr-time {
+      margin-top: 4px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #334155;
+      font-variant-numeric: tabular-nums;
+    }
+    .est-tag {
+      display: inline-block;
+      background: #EEF2F6;
+      color: #475569;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+      margin-left: 4px;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      row-gap: 6px;
+      font-size: 13.5px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .info-key {
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .info-val {
+      font-weight: 700;
+    }
+    .pole-pill {
+      display: inline-block;
+      background: #1E293B;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 7px;
+    }
+    .action-btn {
+      display: block;
+      width: 100%;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #F8FAFC;
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .action-btn.primary {
+      border-color: #CBD5E1;
+      background: #fff;
+      color: var(--brand-dark);
+    }
+    .empty-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 24px 16px;
+      text-align: center;
+      color: var(--muted);
+      box-shadow: var(--shadow);
+    }
+    .tt-wrap {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    .tt-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .tt-note {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+    .tt-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .tt-table tr {
+      border-bottom: 1px solid var(--border);
+    }
+    .tt-table th {
+      width: 46px;
+      background: #F1F5F9;
+      color: #334155;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 8px 6px;
+      text-align: center;
+      vertical-align: middle;
+    }
+    .tt-table td {
+      padding: 7px 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .min-chip {
+      font-size: 14px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 7px;
+      font-variant-numeric: tabular-nums;
+      background: #F8FAFC;
+      color: var(--text);
+    }
+    .min-chip.past {
+      color: #94A3B8;
+      background: transparent;
+      font-weight: 500;
+    }
+    .min-chip.next {
+      background: var(--brand);
+      color: #fff;
+      font-weight: 900;
+    }
+    .map-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    .map-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .map-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+    .setting-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+    .setting-title {
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .sim-selects {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    select {
+      width: 100%;
+      padding: 10px 8px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-size: 15px;
+      font-weight: 700;
+      background: #fff;
+      color: var(--text);
+    }
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .preset-btn {
+      border: 1px solid var(--border);
+      background: #F8FAFC;
+      border-radius: 9px;
+      padding: 7px 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .dial-btns {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .dial-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      border-radius: 10px;
+      padding: 8px 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .dial-btn.active {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+    }
+    .links-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .fare-pill {
+      display: inline-block;
+      background: #ECFDF3;
+      color: #027A48;
+      border: 1px solid #ABEFC6;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 7px;
+    }
+    .bus-legend {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #334155;
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      padding: 7px 10px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    @keyframes pulseBus {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.18); opacity: 0.75; }
+    }
+    .pulse-ring {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: pulseBus 1.8s ease-in-out infinite;
+    }
+    .footer-note {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.55;
+      padding: 4px 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="hdr-top">
+        <div class="hdr-title">
+          <span class="route-badge">50</span>
+          <span id="hdrRouteTitle">一宮駅東口 ⇄ 元小山</span>
+        </div>
+        <div class="clock-pill" id="clockDisplay">--:--</div>
+      </div>
+      <div class="hdr-sub">
+        <span class="dia-pill" id="diaBadge">平日ダイヤ（自動）</span>
+        <span id="dateDisplay">--/--(-)</span>
+        <span class="sim-pill" id="simBadge" style="display:none;">時刻シミュレーション中</span>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="panel">
+        <div class="panel-row">
+          <span>方向を切り替え</span>
+          <span id="dirSummary">一宮駅東口 → 元小山</span>
+        </div>
+        <div class="dir-toggle">
+          <button type="button" class="dir-btn active" id="btnDirOut">
+            <strong>行き</strong>
+            <span id="dirOutLabel">一宮駅東口 → 元小山</span>
+          </button>
+          <button type="button" class="dir-btn" id="btnDirIn">
+            <strong>帰り</strong>
+            <span id="dirInLabel">元小山 → 一宮駅東口</span>
+          </button>
+        </div>
+        <div class="panel-row" style="margin-bottom:6px;">
+          <span>バス停を選択</span>
+          <span>名鉄バス 岩倉線（系統50）</span>
+        </div>
+        <div class="stop-grid">
+          <button type="button" class="stop-btn" data-stop="mizunori">
+            水法
+            <small>目安10〜15分</small>
+          </button>
+          <button type="button" class="stop-btn" data-stop="hane">
+            羽根
+            <small>目安13〜18分</small>
+          </button>
+          <button type="button" class="stop-btn active" data-stop="motokoyama">
+            元小山
+            <small>目安16〜24分</small>
+          </button>
+        </div>
+      </section>
+
+      <nav class="tabs" aria-label="表示切り替え">
+        <button type="button" class="tab-btn active" data-tab="next">次のバス</button>
+        <button type="button" class="tab-btn" data-tab="map">路線図</button>
+        <button type="button" class="tab-btn" data-tab="timetable">時刻表</button>
+        <button type="button" class="tab-btn" data-tab="settings">設定・更新</button>
+      </nav>
+
+      <section id="tabNext"></section>
+      <section id="tabMap" style="display:none;"></section>
+      <section id="tabTimetable" style="display:none;"></section>
+      <section id="tabSettings" style="display:none;"></section>
+    </main>
+  </div>
+
+  <script>
+    const BUS_DATA = {"weekday": {"out": [{"dep": 347, "mizunori": 357, "hane": 360, "motokoyama": 363}, {"dep": 366, "mizunori": 376, "hane": 379, "motokoyama": 382}, {"dep": 391, "mizunori": 401, "hane": 405, "motokoyama": 409}, {"dep": 414, "mizunori": 426, "hane": 430, "motokoyama": 435}, {"dep": 427, "mizunori": 439, "hane": 444, "motokoyama": 450}, {"dep": 439, "mizunori": 451, "hane": 457, "motokoyama": 463}, {"dep": 451, "mizunori": 464, "hane": 470, "motokoyama": 477}, {"dep": 461, "mizunori": 475, "hane": 482, "motokoyama": 488}, {"dep": 471, "mizunori": 485, "hane": 492, "motokoyama": 498}, {"dep": 484, "mizunori": 498, "hane": 504, "motokoyama": 511}, {"dep": 498, "mizunori": 512, "hane": 517, "motokoyama": 522}, {"dep": 513, "mizunori": 525, "hane": 530, "motokoyama": 535}, {"dep": 530, "mizunori": 542, "hane": 545, "motokoyama": 548}, {"dep": 550, "mizunori": 561, "hane": 564, "motokoyama": 567}, {"dep": 570, "mizunori": 581, "hane": 584, "motokoyama": 587}, {"dep": 590, "mizunori": 601, "hane": 604, "motokoyama": 607}, {"dep": 610, "mizunori": 621, "hane": 624, "motokoyama": 627}, {"dep": 632, "mizunori": 643, "hane": 646, "motokoyama": 649}, {"dep": 647, "mizunori": 658, "hane": 661, "motokoyama": 664}, {"dep": 670, "mizunori": 681, "hane": 684, "motokoyama": 687}, {"dep": 692, "mizunori": 703, "hane": 706, "motokoyama": 709}, {"dep": 722, "mizunori": 733, "hane": 736, "motokoyama": 739}, {"dep": 752, "mizunori": 763, "hane": 766, "motokoyama": 769}, {"dep": 782, "mizunori": 793, "hane": 796, "motokoyama": 799}, {"dep": 812, "mizunori": 823, "hane": 826, "motokoyama": 829}, {"dep": 842, "mizunori": 853, "hane": 856, "motokoyama": 859}, {"dep": 872, "mizunori": 883, "hane": 886, "motokoyama": 889}, {"dep": 902, "mizunori": 914, "hane": 918, "motokoyama": 921}, {"dep": 932, "mizunori": 944, "hane": 948, "motokoyama": 951}, {"dep": 947, "mizunori": 959, "hane": 962, "motokoyama": 966}, {"dep": 962, "mizunori": 974, "hane": 978, "motokoyama": 981}, {"dep": 977, "mizunori": 989, "hane": 992, "motokoyama": 996}, {"dep": 992, "mizunori": 1004, "hane": 1008, "motokoyama": 1013}, {"dep": 1007, "mizunori": 1022, "hane": 1026, "motokoyama": 1031}, {"dep": 1022, "mizunori": 1037, "hane": 1042, "motokoyama": 1046}, {"dep": 1037, "mizunori": 1052, "hane": 1056, "motokoyama": 1061}, {"dep": 1052, "mizunori": 1067, "hane": 1072, "motokoyama": 1076}, {"dep": 1067, "mizunori": 1082, "hane": 1086, "motokoyama": 1091}, {"dep": 1084, "mizunori": 1099, "hane": 1103, "motokoyama": 1107}, {"dep": 1096, "mizunori": 1111, "hane": 1115, "motokoyama": 1119}, {"dep": 1114, "mizunori": 1129, "hane": 1133, "motokoyama": 1137}, {"dep": 1128, "mizunori": 1143, "hane": 1146, "motokoyama": 1150}, {"dep": 1141, "mizunori": 1153, "hane": 1156, "motokoyama": 1160}, {"dep": 1156, "mizunori": 1168, "hane": 1172, "motokoyama": 1175}, {"dep": 1171, "mizunori": 1183, "hane": 1186, "motokoyama": 1188}, {"dep": 1186, "mizunori": 1197, "hane": 1200, "motokoyama": 1202}, {"dep": 1201, "mizunori": 1212, "hane": 1214, "motokoyama": 1217}, {"dep": 1216, "mizunori": 1227, "hane": 1230, "motokoyama": 1232}, {"dep": 1231, "mizunori": 1242, "hane": 1244, "motokoyama": 1247}, {"dep": 1246, "mizunori": 1257, "hane": 1260, "motokoyama": 1262}, {"dep": 1276, "mizunori": 1287, "hane": 1290, "motokoyama": 1292}, {"dep": 1311, "mizunori": 1322, "hane": 1324, "motokoyama": 1327}, {"dep": 1356, "mizunori": 1366, "hane": 1368, "motokoyama": 1371}], "in": [{"motokoyama": null, "hane": null, "mizunori": 355, "arr": 367}, {"motokoyama": 383, "hane": 385, "mizunori": 388, "arr": 400}, {"motokoyama": 398, "hane": 400, "mizunori": 403, "arr": 416}, {"motokoyama": 411, "hane": 413, "mizunori": 417, "arr": 431}, {"motokoyama": 421, "hane": 423, "mizunori": 427, "arr": 441}, {"motokoyama": 433, "hane": 435, "mizunori": 439, "arr": 453}, {"motokoyama": 445, "hane": 447, "mizunori": 451, "arr": 467}, {"motokoyama": 457, "hane": 460, "mizunori": 464, "arr": 480}, {"motokoyama": 469, "hane": 472, "mizunori": 476, "arr": 492}, {"motokoyama": 481, "hane": 484, "mizunori": 488, "arr": 504}, {"motokoyama": 495, "hane": 498, "mizunori": 502, "arr": 517}, {"motokoyama": 511, "hane": 513, "mizunori": 517, "arr": 531}, {"motokoyama": 527, "hane": 529, "mizunori": 533, "arr": 546}, {"motokoyama": 538, "hane": 540, "mizunori": 543, "arr": 555}, {"motokoyama": 552, "hane": 554, "mizunori": 557, "arr": 569}, {"motokoyama": 567, "hane": 569, "mizunori": 572, "arr": 584}, {"motokoyama": 582, "hane": 584, "mizunori": 587, "arr": 599}, {"motokoyama": 599, "hane": 601, "mizunori": 604, "arr": 616}, {"motokoyama": 617, "hane": 619, "mizunori": 622, "arr": 634}, {"motokoyama": 639, "hane": 641, "mizunori": 644, "arr": 656}, {"motokoyama": 659, "hane": 661, "mizunori": 664, "arr": 676}, {"motokoyama": 677, "hane": 679, "mizunori": 682, "arr": 694}, {"motokoyama": 699, "hane": 701, "mizunori": 704, "arr": 716}, {"motokoyama": 719, "hane": 721, "mizunori": 724, "arr": 736}, {"motokoyama": 737, "hane": 739, "mizunori": 742, "arr": 754}, {"motokoyama": 767, "hane": 769, "mizunori": 772, "arr": 784}, {"motokoyama": 797, "hane": 799, "mizunori": 802, "arr": 814}, {"motokoyama": 827, "hane": 829, "mizunori": 832, "arr": 844}, {"motokoyama": 857, "hane": 859, "mizunori": 862, "arr": 874}, {"motokoyama": 887, "hane": 889, "mizunori": 892, "arr": 904}, {"motokoyama": 917, "hane": 919, "mizunori": 922, "arr": 934}, {"motokoyama": 947, "hane": 949, "mizunori": 952, "arr": 964}, {"motokoyama": 977, "hane": 979, "mizunori": 982, "arr": 994}, {"motokoyama": 999, "hane": 1001, "mizunori": 1004, "arr": 1016}, {"motokoyama": 1016, "hane": 1018, "mizunori": 1021, "arr": 1036}, {"motokoyama": 1034, "hane": 1037, "mizunori": 1040, "arr": 1055}, {"motokoyama": 1048, "hane": 1051, "mizunori": 1054, "arr": 1069}, {"motokoyama": 1064, "hane": 1067, "mizunori": 1070, "arr": 1085}, {"motokoyama": 1078, "hane": 1081, "mizunori": 1084, "arr": 1099}, {"motokoyama": 1094, "hane": 1097, "mizunori": 1100, "arr": 1115}, {"motokoyama": 1108, "hane": 1111, "mizunori": 1114, "arr": 1129}, {"motokoyama": 1121, "hane": 1124, "mizunori": 1127, "arr": 1142}, {"motokoyama": 1141, "hane": 1143, "mizunori": 1146, "arr": 1158}, {"motokoyama": 1158, "hane": 1160, "mizunori": 1163, "arr": 1175}, {"motokoyama": 1183, "hane": 1185, "mizunori": 1188, "arr": 1199}, {"motokoyama": 1199, "hane": 1201, "mizunori": 1204, "arr": 1215}, {"motokoyama": 1229, "hane": 1231, "mizunori": 1234, "arr": 1245}, {"motokoyama": 1259, "hane": 1261, "mizunori": 1264, "arr": 1275}, {"motokoyama": 1286, "hane": 1288, "mizunori": 1291, "arr": 1301}, {"motokoyama": 1316, "hane": 1318, "mizunori": 1321, "arr": 1331}, {"motokoyama": 1348, "hane": 1350, "mizunori": 1353, "arr": 1363}]}, "weekend": {"out": [{"dep": 372, "mizunori": 383, "hane": 386, "motokoyama": 389}, {"dep": 393, "mizunori": 404, "hane": 407, "motokoyama": 410}, {"dep": 413, "mizunori": 424, "hane": 427, "motokoyama": 430}, {"dep": 428, "mizunori": 439, "hane": 442, "motokoyama": 445}, {"dep": 448, "mizunori": 459, "hane": 462, "motokoyama": 465}, {"dep": 468, "mizunori": 479, "hane": 482, "motokoyama": 485}, {"dep": 488, "mizunori": 499, "hane": 502, "motokoyama": 505}, {"dep": 513, "mizunori": 524, "hane": 527, "motokoyama": 530}, {"dep": 528, "mizunori": 539, "hane": 542, "motokoyama": 545}, {"dep": 548, "mizunori": 559, "hane": 562, "motokoyama": 565}, {"dep": 573, "mizunori": 584, "hane": 587, "motokoyama": 590}, {"dep": 588, "mizunori": 599, "hane": 602, "motokoyama": 605}, {"dep": 610, "mizunori": 621, "hane": 624, "motokoyama": 627}, {"dep": 632, "mizunori": 643, "hane": 646, "motokoyama": 649}, {"dep": 662, "mizunori": 673, "hane": 676, "motokoyama": 679}, {"dep": 692, "mizunori": 703, "hane": 706, "motokoyama": 709}, {"dep": 722, "mizunori": 733, "hane": 736, "motokoyama": 739}, {"dep": 752, "mizunori": 763, "hane": 766, "motokoyama": 769}, {"dep": 782, "mizunori": 793, "hane": 796, "motokoyama": 799}, {"dep": 812, "mizunori": 823, "hane": 826, "motokoyama": 829}, {"dep": 842, "mizunori": 853, "hane": 856, "motokoyama": 859}, {"dep": 872, "mizunori": 883, "hane": 886, "motokoyama": 889}, {"dep": 902, "mizunori": 913, "hane": 916, "motokoyama": 919}, {"dep": 932, "mizunori": 943, "hane": 946, "motokoyama": 949}, {"dep": 947, "mizunori": 958, "hane": 961, "motokoyama": 964}, {"dep": 967, "mizunori": 978, "hane": 981, "motokoyama": 984}, {"dep": 992, "mizunori": 1003, "hane": 1006, "motokoyama": 1009}, {"dep": 1007, "mizunori": 1018, "hane": 1021, "motokoyama": 1024}, {"dep": 1027, "mizunori": 1038, "hane": 1041, "motokoyama": 1044}, {"dep": 1052, "mizunori": 1063, "hane": 1066, "motokoyama": 1069}, {"dep": 1067, "mizunori": 1078, "hane": 1081, "motokoyama": 1084}, {"dep": 1087, "mizunori": 1098, "hane": 1101, "motokoyama": 1104}, {"dep": 1113, "mizunori": 1124, "hane": 1127, "motokoyama": 1130}, {"dep": 1127, "mizunori": 1138, "hane": 1141, "motokoyama": 1144}, {"dep": 1156, "mizunori": 1167, "hane": 1170, "motokoyama": 1173}, {"dep": 1186, "mizunori": 1197, "hane": 1200, "motokoyama": 1203}, {"dep": 1216, "mizunori": 1227, "hane": 1230, "motokoyama": 1233}, {"dep": 1246, "mizunori": 1257, "hane": 1260, "motokoyama": 1263}, {"dep": 1306, "mizunori": 1317, "hane": 1320, "motokoyama": 1323}], "in": [{"motokoyama": 384, "hane": 386, "mizunori": 389, "arr": 401}, {"motokoyama": 414, "hane": 416, "mizunori": 419, "arr": 431}, {"motokoyama": 429, "hane": 431, "mizunori": 434, "arr": 446}, {"motokoyama": 459, "hane": 461, "mizunori": 464, "arr": 476}, {"motokoyama": 477, "hane": 479, "mizunori": 482, "arr": 494}, {"motokoyama": 495, "hane": 497, "mizunori": 500, "arr": 512}, {"motokoyama": 519, "hane": 521, "mizunori": 524, "arr": 536}, {"motokoyama": 537, "hane": 539, "mizunori": 542, "arr": 554}, {"motokoyama": 557, "hane": 559, "mizunori": 562, "arr": 574}, {"motokoyama": 579, "hane": 581, "mizunori": 584, "arr": 596}, {"motokoyama": 599, "hane": 601, "mizunori": 604, "arr": 616}, {"motokoyama": 617, "hane": 619, "mizunori": 622, "arr": 634}, {"motokoyama": 639, "hane": 641, "mizunori": 644, "arr": 656}, {"motokoyama": 659, "hane": 661, "mizunori": 664, "arr": 676}, {"motokoyama": 677, "hane": 679, "mizunori": 682, "arr": 694}, {"motokoyama": 707, "hane": 709, "mizunori": 712, "arr": 724}, {"motokoyama": 737, "hane": 739, "mizunori": 742, "arr": 754}, {"motokoyama": 767, "hane": 769, "mizunori": 772, "arr": 784}, {"motokoyama": 797, "hane": 799, "mizunori": 802, "arr": 814}, {"motokoyama": 827, "hane": 829, "mizunori": 832, "arr": 844}, {"motokoyama": 857, "hane": 859, "mizunori": 862, "arr": 874}, {"motokoyama": 887, "hane": 889, "mizunori": 892, "arr": 904}, {"motokoyama": 917, "hane": 919, "mizunori": 922, "arr": 934}, {"motokoyama": 947, "hane": 949, "mizunori": 952, "arr": 964}, {"motokoyama": 977, "hane": 979, "mizunori": 982, "arr": 994}, {"motokoyama": 999, "hane": 1001, "mizunori": 1004, "arr": 1016}, {"motokoyama": 1017, "hane": 1019, "mizunori": 1022, "arr": 1034}, {"motokoyama": 1038, "hane": 1040, "mizunori": 1043, "arr": 1055}, {"motokoyama": 1060, "hane": 1062, "mizunori": 1065, "arr": 1077}, {"motokoyama": 1077, "hane": 1079, "mizunori": 1082, "arr": 1094}, {"motokoyama": 1098, "hane": 1100, "mizunori": 1103, "arr": 1115}, {"motokoyama": 1120, "hane": 1122, "mizunori": 1125, "arr": 1137}, {"motokoyama": 1140, "hane": 1142, "mizunori": 1145, "arr": 1157}, {"motokoyama": 1157, "hane": 1159, "mizunori": 1162, "arr": 1174}, {"motokoyama": 1179, "hane": 1181, "mizunori": 1184, "arr": 1196}, {"motokoyama": 1199, "hane": 1201, "mizunori": 1204, "arr": 1216}, {"motokoyama": 1229, "hane": 1231, "mizunori": 1234, "arr": 1246}, {"motokoyama": 1259, "hane": 1261, "mizunori": 1264, "arr": 1276}, {"motokoyama": 1299, "hane": 1301, "mizunori": 1304, "arr": 1316}]}};
+
+    const STOPS = {
+      mizunori: {
+        id: 'mizunori',
+        name: '水法',
+        fare: 310,
+        childFare: 160,
+        liveOut: 'https://navi.meitetsu-bus.co.jp/mb/DepNavi.aspx?p=15061588',
+        liveIn: 'https://navi.meitetsu-bus.co.jp/mb/DepNavi.aspx?p=15881506',
+        liveStop: 'https://navi.meitetsu-bus.co.jp/mb/DepQR.aspx?p=158801000',
+        noteOut: '平日：時刻表ベース（通過目安）',
+        noteIn: '平日：時刻表ベース',
+      },
+      hane: {
+        id: 'hane',
+        name: '羽根',
+        fare: 370,
+        childFare: 190,
+        liveOut: 'https://navi.meitetsu-bus.co.jp/mb/DepNavi.aspx?p=15061667',
+        liveIn: 'https://navi.meitetsu-bus.co.jp/mb/DepNavi.aspx?p=16671506',
+        liveStop: 'https://navi.meitetsu-bus.co.jp/mb/DepQR.aspx?p=166701000',
+        noteOut: '行き到着は水法〜元小山の中間目安',
+        noteIn: '平日：時刻表ベース',
+      },
+      motokoyama: {
+        id: 'motokoyama',
+        name: '元小山',
+        fare: 420,
+        childFare: 210,
+        liveOut: 'https://navi.meitetsu-bus.co.jp/mb/DepQR.aspx?p=150605000',
+        liveIn: 'https://navi.meitetsu-bus.co.jp/mb/DepQR.aspx?p=166801000',
+        liveStop: 'https://navi.meitetsu-bus.co.jp/mb/DepQR.aspx?p=166801000',
+        noteOut: '平日：時刻表ベース',
+        noteIn: '平日：時刻表ベース',
+      },
+    };
+
+    const OFFICIAL_EAST_EXIT_LIVE = 'https://navi.meitetsu-bus.co.jp/mb/DepQR.aspx?p=150605000';
+
+    // Japanese national holidays 2026-2027 (YYYY-MM-DD)
+    const HOLIDAYS = new Set([
+      '2026-01-01','2026-01-12','2026-02-11','2026-02-23','2026-03-20',
+      '2026-04-29','2026-05-03','2026-05-04','2026-05-05','2026-05-06',
+      '2026-07-20','2026-08-11','2026-09-21','2026-09-22','2026-09-23',
+      '2026-10-12','2026-11-03','2026-11-23',
+      '2027-01-01','2027-01-11','2027-02-11','2027-02-23','2027-03-21',
+      '2027-03-22','2027-04-29','2027-05-03','2027-05-04','2027-05-05',
+      '2027-07-19','2027-08-11','2027-09-20','2027-09-23','2027-10-11',
+      '2027-11-03','2027-11-23',
+    ]);
+
+    const state = {
+      direction: localStorage.getItem('meitetsu50_dir') || 'out',
+      stop: localStorage.getItem('meitetsu50_stop') || 'motokoyama',
+      tab: 'next',
+      diaOverride: 'auto', // auto | weekday | sat | holiday
+      simHour: null,
+      simMinute: null,
+    };
+    if (!STOPS[state.stop]) state.stop = 'motokoyama';
+
+    function fmtMin(m) {
+      return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+    }
+
+    function getEffectiveNow() {
+      const d = new Date();
+      if (state.simHour !== null && state.simMinute !== null) {
+        d.setHours(state.simHour, state.simMinute, 0, 0);
+      }
+      const nowMin = d.getHours() * 60 + d.getMinutes();
+      return { date: d, nowMin };
+    }
+
+    function isHolidayOrNewYear(d) {
+      const y = d.getFullYear();
+      const m = d.getMonth() + 1;
+      const day = d.getDate();
+      const iso = `${y}-${String(m).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+      if (HOLIDAYS.has(iso)) return true;
+      // Meitetsu Bus runs holiday schedule Dec 29 - Jan 3
+      if ((m === 12 && day >= 29) || (m === 1 && day <= 3)) return true;
+      return false;
+    }
+
+    function getEffectiveDia(d) {
+      if (state.diaOverride !== 'auto') return state.diaOverride;
+      if (isHolidayOrNewYear(d) || d.getDay() === 0) return 'holiday';
+      if (d.getDay() === 6) return 'sat';
+      return 'weekday';
+    }
+
+    function getDiaLabel(dia, isAuto) {
+      const suffix = isAuto ? '（自動）' : '（手動）';
+      if (dia === 'weekday') return '平日ダイヤ' + suffix;
+      if (dia === 'sat') return '土曜ダイヤ' + suffix;
+      return '日曜・休日ダイヤ' + suffix;
+    }
+
+    function getTrips(dia) {
+      const diaKey = dia === 'weekday' ? 'weekday' : 'weekend';
+      const list = BUS_DATA[diaKey][state.direction];
+      const stopId = state.stop;
+      if (state.direction === 'out') {
+        return list.map(row => ({
+          depMin: row.dep,
+          arrMin: row[stopId],
+          dur: row[stopId] - row.dep,
+          pole: '5番のりば',
+          dest: '岩倉駅 行（印田・羽根経由）',
+        }));
+      } else {
+        return list
+          .filter(row => row[stopId] !== null && row[stopId] !== undefined)
+          .map(row => ({
+            depMin: row[stopId],
+            arrMin: row.arr,
+            dur: row.arr - row[stopId],
+            pole: `${STOPS[stopId].name}のりば（一宮駅方面）`,
+            dest: '一宮駅東口 行（印田経由）',
+          }));
+      }
+    }
+
+    function renderHeader() {
+      const { date, nowMin } = getEffectiveNow();
+      const dia = getEffectiveDia(date);
+      const stopName = STOPS[state.stop].name;
+      const wdays = ['日','月','火','水','木','金','土'];
+
+      document.getElementById('hdrRouteTitle').textContent = `一宮駅東口 ⇄ ${stopName}`;
+      document.getElementById('clockDisplay').textContent = fmtMin(nowMin);
+      document.getElementById('diaBadge').textContent = getDiaLabel(dia, state.diaOverride === 'auto');
+      document.getElementById('dateDisplay').textContent = `${date.getMonth() + 1}/${date.getDate()}(${wdays[date.getDay()]})`;
+      document.getElementById('simBadge').style.display = state.simHour !== null ? 'inline-block' : 'none';
+
+      document.getElementById('dirOutLabel').textContent = `一宮駅東口 → ${stopName}`;
+      document.getElementById('dirInLabel').textContent = `${stopName} → 一宮駅東口`;
+      document.getElementById('dirSummary').textContent = state.direction === 'out'
+        ? `一宮駅東口 → ${stopName}`
+        : `${stopName} → 一宮駅東口`;
+
+      document.getElementById('btnDirOut').classList.toggle('active', state.direction === 'out');
+      document.getElementById('btnDirIn').classList.toggle('active', state.direction === 'in');
+      document.querySelectorAll('.stop-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.stop === state.stop);
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === state.tab);
+      });
+    }
+
+    function renderNextTab() {
+      const container = document.getElementById('tabNext');
+      const { date, nowMin } = getEffectiveNow();
+      const dia = getEffectiveDia(date);
+      const stop = STOPS[state.stop];
+      const trips = getTrips(dia);
+      const upcoming = trips.filter(t => t.depMin >= nowMin);
+      const topTwo = upcoming.slice(0, 2);
+
+      container.innerHTML = '';
+      if (topTwo.length === 0) {
+        container.innerHTML = `
+          <div class="empty-card">
+            <div style="font-size:16px;font-weight:800;margin-bottom:6px;">本日の運行は終了しました</div>
+            <div style="font-size:13px;">設定・更新タブの時刻シミュレーションや「時刻表」タブから全便を確認できます。</div>
+          </div>
+        `;
+        return;
+      }
+
+      topTwo.forEach((trip, idx) => {
+        const wait = trip.depMin - nowMin;
+        const isFirst = idx === 0;
+        const isUrgent = wait <= 5;
+        const liveUrl = state.direction === 'out' ? stop.liveOut : stop.liveIn;
+        const card = document.createElement('div');
+        card.className = `bus-card ${isFirst ? 'first' : 'second'}`;
+        card.innerHTML = `
+          <div class="card-head">
+            <span class="rank-badge">${isFirst ? '① 一番早く着く便' : '② その次の便'}</span>
+            <span class="line-tag">名鉄バス [50]</span>
+          </div>
+          <div class="hero">
+            <div class="countdown-box">
+              <div class="countdown-label">あと</div>
+              <div class="countdown-val ${isUrgent ? 'urgent' : ''}">${wait}<small>分</small></div>
+            </div>
+            <div class="times">
+              <div class="dep-time">${fmtMin(trip.depMin)}<small>発</small></div>
+              <div class="arr-time">→ 到着 ${fmtMin(trip.arrMin)} <span class="est-tag">目安</span></div>
+            </div>
+          </div>
+          <div class="info-grid">
+            <span class="info-key">系統・行先</span>
+            <span class="info-val">${trip.dest}</span>
+            <span class="info-key">のりば</span>
+            <span class="info-val"><span class="pole-pill">${trip.pole}</span></span>
+            <span class="info-key">所要時間</span>
+            <span class="info-val">約${trip.dur}分（目安）</span>
+            <span class="info-key">運賃</span>
+            <span class="info-val"><span class="fare-pill">${stop.fare}円</span> <span style="font-size:12px;color:var(--muted);font-weight:600;">（IC・現金同額）</span></span>
+          </div>
+          ${isFirst ? `<a class="action-btn primary" href="${liveUrl}" target="_blank" rel="noopener">📍 名鉄バス公式「バス位置情報」を確認</a>` : ''}
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function renderMapTab() {
+      const container = document.getElementById('tabMap');
+      const { date, nowMin } = getEffectiveNow();
+      const dia = getEffectiveDia(date);
+      const stop = STOPS[state.stop];
+      const stopName = stop.name;
+      const isOut = state.direction === 'out';
+      const diaKey = dia === 'weekday' ? 'weekday' : 'weekend';
+      const list = BUS_DATA[diaKey][state.direction];
+
+      const nodes = [
+        { id: 'east', label: '一宮駅東口', sub: '5番のりば', y: 38 },
+        { id: 'inden', label: '印田', sub: '経由', y: 92 },
+        { id: 'mizunori', label: '水法', sub: '310円', y: 146 },
+        { id: 'hane', label: '羽根', sub: '370円', y: 200 },
+        { id: 'motokoyama', label: '元小山', sub: '420円', y: 254 },
+        { id: 'iwakura', label: '岩倉駅', sub: '終点', y: 308 },
+      ];
+      const targetIdx = nodes.findIndex(n => n.id === state.stop);
+
+      // Estimate in-transit bus markers from scheduled timetable (NOT live GPS)
+      const activeMarkers = [];
+      list.forEach(row => {
+        if (isOut) {
+          const start = row.dep;
+          const end = row.motokoyama;
+          if (nowMin >= start && nowMin <= end) {
+            const mz = row.mizunori;
+            const hn = row.hane;
+            const mk = row.motokoyama;
+            let yPos = 38;
+            let where = '一宮駅東口 付近';
+            if (nowMin <= mz) {
+              const frac = (nowMin - start) / Math.max(1, mz - start);
+              yPos = 38 + frac * (146 - 38);
+              where = frac < 0.5 ? '一宮駅東口 → 印田' : '印田 → 水法';
+            } else if (nowMin <= hn) {
+              const frac = (nowMin - mz) / Math.max(1, hn - mz);
+              yPos = 146 + frac * (200 - 146);
+              where = '水法 → 羽根';
+            } else {
+              const frac = (nowMin - hn) / Math.max(1, mk - hn);
+              yPos = 200 + frac * (254 - 200);
+              where = '羽根 → 元小山';
+            }
+            activeMarkers.push({ y: Math.round(yPos), where, dep: fmtMin(start) });
+          }
+        } else {
+          const start = row.motokoyama !== null ? row.motokoyama : row.mizunori;
+          const end = row.arr;
+          if (nowMin >= start && nowMin <= end) {
+            let yPos = 254;
+            let where = '元小山 付近';
+            if (row.motokoyama !== null && nowMin <= row.hane) {
+              const frac = (nowMin - row.motokoyama) / Math.max(1, row.hane - row.motokoyama);
+              yPos = 254 - frac * (254 - 200);
+              where = '元小山 → 羽根';
+            } else if (row.hane !== null && nowMin <= row.mizunori) {
+              const frac = (nowMin - row.hane) / Math.max(1, row.mizunori - row.hane);
+              yPos = 200 - frac * (200 - 146);
+              where = '羽根 → 水法';
+            } else {
+              const frac = (nowMin - row.mizunori) / Math.max(1, end - row.mizunori);
+              yPos = 146 - frac * (146 - 38);
+              where = frac < 0.5 ? '水法 → 印田' : '印田 → 一宮駅東口';
+            }
+            activeMarkers.push({ y: Math.round(yPos), where, dep: fmtMin(start) });
+          }
+        }
+      });
+
+      let svgRows = '';
+      nodes.forEach((n, i) => {
+        const y = n.y;
+        const inSeg = i <= targetIdx;
+        const isTarget = n.id === state.stop || n.id === 'east';
+        const fill = n.id === state.stop ? '#C8102E' : (n.id === 'east' ? '#1E293B' : (inSeg ? '#F43F5E' : '#CBD5E1'));
+        const textFill = isTarget ? '#111827' : (inSeg ? '#334155' : '#94A3B8');
+        if (i < nodes.length - 1) {
+          const lineColor = i < targetIdx ? '#C8102E' : '#CBD5E1';
+          const lineDash = i < targetIdx ? '' : 'stroke-dasharray="5 4"';
+          svgRows += `<line x1="60" y1="${y + 9}" x2="60" y2="${nodes[i + 1].y - 9}" stroke="${lineColor}" stroke-width="5" ${lineDash} />`;
+        }
+        svgRows += `
+          <circle cx="60" cy="${y}" r="${isTarget ? 10 : 7}" fill="${fill}" stroke="#fff" stroke-width="2.5" />
+          <text x="84" y="${y + 5}" font-size="${isTarget ? '16' : '14'}" font-weight="${isTarget ? '800' : '600'}" fill="${textFill}">${n.label}</text>
+          <text x="295" y="${y + 4}" text-anchor="end" font-size="11.5" font-weight="700" fill="${n.id === state.stop ? '#C8102E' : '#64748B'}">${n.id === state.stop ? '選択中 ' + stop.fare + '円' : n.sub}</text>
+        `;
+      });
+
+      let markerSvg = '';
+      activeMarkers.slice(0, 3).forEach(mk => {
+        markerSvg += `
+          <g class="pulse-ring">
+            <circle cx="60" cy="${mk.y}" r="13" fill="rgba(200,16,46,0.20)" />
+          </g>
+          <circle cx="60" cy="${mk.y}" r="9" fill="#C8102E" stroke="#FFFFFF" stroke-width="2" />
+          <text x="60" y="${mk.y + 3.5}" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="800">バ</text>
+          <rect x="148" y="${mk.y - 11}" width="142" height="22" rx="11" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1" />
+          <text x="219" y="${mk.y + 4}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#991B1B">走行中(目安) ${mk.dep}発</text>
+        `;
+      });
+
+      const legendText = activeMarkers.length > 0
+        ? `定刻ベースで現在 <strong>${activeMarkers.length}台</strong> が走行中の見込み（${activeMarkers[0].where}）。`
+        : 'この時刻は定刻ベースで区間内を走行中の便はありません。';
+
+      container.innerHTML = `
+        <div class="map-card">
+          <div class="map-title">系統50 路線図（${isOut ? '一宮駅東口 → ' + stopName : stopName + ' → 一宮駅東口'}）</div>
+          <div class="map-sub">
+            運賃：<span class="fare-pill">${stop.fare}円</span>（IC・現金同額）／一宮駅東口は <strong>5番のりば</strong>
+          </div>
+          <div class="bus-legend">
+            <span>🚌</span>
+            <span>${legendText}※実際の遅延・現在地は公式リンクで確認してください。</span>
+          </div>
+          <svg viewBox="0 0 320 346" width="100%" style="max-width:360px;display:block;margin:0 auto;">
+            <rect x="8" y="8" width="304" height="330" rx="14" fill="#F8FAFC" stroke="#E2E8F0" />
+            ${svgRows}
+            ${markerSvg}
+          </svg>
+          <a class="action-btn primary" href="${isOut ? stop.liveOut : stop.liveIn}" target="_blank" rel="noopener">📍 名鉄バス公式で「実際の現在地・遅延」を確認</a>
+          <a class="action-btn" href="${OFFICIAL_EAST_EXIT_LIVE}" target="_blank" rel="noopener">📍 一宮駅東口（5番のりば）発車案内を開く</a>
+        </div>
+      `;
+    }
+
+    function renderTimetableTab() {
+      const container = document.getElementById('tabTimetable');
+      const { date, nowMin } = getEffectiveNow();
+      const dia = getEffectiveDia(date);
+      const stop = STOPS[state.stop];
+      const trips = getTrips(dia);
+      const nextTrip = trips.find(t => t.depMin >= nowMin);
+      const byHour = new Map();
+      trips.forEach(t => {
+        const h = Math.floor(t.depMin / 60);
+        if (!byHour.has(h)) byHour.set(h, []);
+        byHour.get(h).push(t);
+      });
+
+      let rowsHtml = '';
+      for (const [h, list] of [...byHour.entries()].sort((a, b) => a[0] - b[0])) {
+        const chips = list.map(t => {
+          const m = String(t.depMin % 60).padStart(2, '0');
+          const cls = nextTrip && t.depMin === nextTrip.depMin ? 'next' : (t.depMin < nowMin ? 'past' : '');
+          return `<span class="min-chip ${cls}">${m}</span>`;
+        }).join('');
+        rowsHtml += `<tr><th>${String(h).padStart(2, '0')}</th><td>${chips}</td></tr>`;
+      }
+
+      const dataNote = dia === 'weekday'
+        ? (state.direction === 'out' ? stop.noteOut : stop.noteIn)
+        : '土日祝ダイヤは土曜・休日データに基づく目安です（公式発車案内もあわせてご確認ください）。';
+
+      container.innerHTML = `
+        <div class="tt-wrap">
+          <div class="tt-head">
+            <span>${state.direction === 'out' ? '一宮駅東口 → ' + stop.name : stop.name + ' → 一宮駅東口'}</span>
+            <span style="font-size:12px;color:var(--brand-dark);">${getDiaLabel(dia, state.diaOverride === 'auto')}</span>
+          </div>
+          <div class="tt-note">
+            ${dataNote}
+          </div>
+          <table class="tt-table">${rowsHtml}</table>
+          <a class="action-btn primary" href="${state.direction === 'out' ? stop.liveOut : stop.liveIn}" target="_blank" rel="noopener">📍 名鉄バス公式「バス位置情報」を確認</a>
+        </div>
+      `;
+    }
+
+    function renderSettingsTab() {
+      const container = document.getElementById('tabSettings');
+      const curH = state.simHour !== null ? state.simHour : new Date().getHours();
+      const curM = state.simMinute !== null ? state.simMinute : new Date().getMinutes();
+
+      let hOpts = '';
+      for (let h = 5; h <= 23; h++) {
+        hOpts += `<option value="${h}" ${h === curH ? 'selected' : ''}>${String(h).padStart(2, '0')}時</option>`;
+      }
+      let mOpts = '';
+      for (let m = 0; m < 60; m++) {
+        mOpts += `<option value="${m}" ${m === curM ? 'selected' : ''}>${String(m).padStart(2, '0')}分</option>`;
+      }
+
+      container.innerHTML = `
+        <div class="setting-card">
+          <div class="setting-title">⏱ 時刻シミュレーション</div>
+          <div class="sim-selects">
+            <select id="simHourSel">${hOpts}</select>
+            <span style="font-weight:900;">:</span>
+            <select id="simMinSel">${mOpts}</select>
+          </div>
+          <div class="preset-grid">
+            <button type="button" class="preset-btn" data-pre="7:30">朝 7:30</button>
+            <button type="button" class="preset-btn" data-pre="12:00">昼 12:00</button>
+            <button type="button" class="preset-btn" data-pre="17:30">夕 17:30</button>
+            <button type="button" class="preset-btn" data-pre="20:00">夜 20:00</button>
+          </div>
+          <button type="button" class="action-btn primary" id="btnApplySim" style="margin-top:0;">この時刻で表示する</button>
+          <button type="button" class="action-btn" id="btnResetSim" style="margin-top:8px;">現在時刻に戻す</button>
+        </div>
+
+        <div class="setting-card">
+          <div class="setting-title">📅 ダイヤ切り替え</div>
+          <div class="dial-btns">
+            <button type="button" class="dial-btn ${state.diaOverride === 'auto' ? 'active' : ''}" data-dia="auto">自動</button>
+            <button type="button" class="dial-btn ${state.diaOverride === 'weekday' ? 'active' : ''}" data-dia="weekday">平日</button>
+            <button type="button" class="dial-btn ${state.diaOverride === 'sat' ? 'active' : ''}" data-dia="sat">土曜</button>
+            <button type="button" class="dial-btn ${state.diaOverride === 'holiday' ? 'active' : ''}" data-dia="holiday">休日</button>
+          </div>
+        </div>
+
+        <div class="setting-card">
+          <div class="setting-title">🔗 名鉄バス公式リアルタイムリンク</div>
+          <div class="links-list">
+            <a class="action-btn" style="margin-top:0;" href="${OFFICIAL_EAST_EXIT_LIVE}" target="_blank" rel="noopener">一宮駅東口（5番のりば）</a>
+            <a class="action-btn" style="margin-top:0;" href="${STOPS.mizunori.liveStop}" target="_blank" rel="noopener">水法</a>
+            <a class="action-btn" style="margin-top:0;" href="${STOPS.hane.liveStop}" target="_blank" rel="noopener">羽根</a>
+            <a class="action-btn" style="margin-top:0;" href="${STOPS.motokoyama.liveStop}" target="_blank" rel="noopener">元小山</a>
+          </div>
+        </div>
+
+        <div class="footer-note">
+          ※平日時刻表は名鉄バス系統50（一宮駅東口〜岩倉駅）の取得データに基づきます。羽根の行き到着時刻と土日祝ダイヤの一部区間時刻は通過時間をもとにした<strong>目安</strong>です。12月29日〜1月3日は休日ダイヤとして自動判定します。ご乗車前に公式のバス位置情報もあわせてご確認ください。
+        </div>
+      `;
+
+      document.getElementById('btnApplySim').addEventListener('click', () => {
+        state.simHour = Number(document.getElementById('simHourSel').value);
+        state.simMinute = Number(document.getElementById('simMinSel').value);
+        state.tab = 'next';
+        renderAll();
+      });
+      document.getElementById('btnResetSim').addEventListener('click', () => {
+        state.simHour = null;
+        state.simMinute = null;
+        renderAll();
+      });
+      container.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const [h, m] = btn.dataset.pre.split(':').map(Number);
+          state.simHour = h;
+          state.simMinute = m;
+          state.tab = 'next';
+          renderAll();
+        });
+      });
+      container.querySelectorAll('.dial-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.diaOverride = btn.dataset.dia;
+          renderAll();
+        });
+      });
+    }
+
+    function renderAll() {
+      renderHeader();
+      document.getElementById('tabNext').style.display = state.tab === 'next' ? 'block' : 'none';
+      document.getElementById('tabMap').style.display = state.tab === 'map' ? 'block' : 'none';
+      document.getElementById('tabTimetable').style.display = state.tab === 'timetable' ? 'block' : 'none';
+      document.getElementById('tabSettings').style.display = state.tab === 'settings' ? 'block' : 'none';
+      if (state.tab === 'next') renderNextTab();
+      if (state.tab === 'map') renderMapTab();
+      if (state.tab === 'timetable') renderTimetableTab();
+      if (state.tab === 'settings') renderSettingsTab();
+    }
+
+    document.getElementById('btnDirOut').addEventListener('click', () => {
+      state.direction = 'out';
+      localStorage.setItem('meitetsu50_dir', 'out');
+      renderAll();
+    });
+    document.getElementById('btnDirIn').addEventListener('click', () => {
+      state.direction = 'in';
+      localStorage.setItem('meitetsu50_dir', 'in');
+      renderAll();
+    });
+    document.querySelectorAll('.stop-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.stop = btn.dataset.stop;
+        localStorage.setItem('meitetsu50_stop', state.stop);
+        renderAll();
+      });
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.tab = btn.dataset.tab;
+        renderAll();
+      });
+    });
+
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    renderAll();
+    setInterval(() => {
+      if (state.simHour === null) renderAll();
+    }, 30000);
+  </script>
+</body>
+</html>

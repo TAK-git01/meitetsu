@@ -1,0 +1,9 @@
+{
+  "name": "一宮駅東口 ⇄ 元小山・羽根・水法 名鉄バス50",
+  "short_name": "一宮バス50",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#C8102E",
+  "theme_color": "#C8102E"
+}
