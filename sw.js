@@ -1,6 +1,13 @@
-const CACHE = 'meitetsu50-v3';
+const CACHE = 'meitetsu50-v4';
+const ASSETS = [
+  '/meitetsu/',
+  '/meitetsu/index.html',
+  '/meitetsu/manifest.json',
+  '/meitetsu/icon-192.png',
+  '/meitetsu/icon-512.png'
+];
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', './index.html', './manifest.json'])));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)));
   self.skipWaiting();
 });
 self.addEventListener('activate', e => {
